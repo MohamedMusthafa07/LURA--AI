@@ -1,0 +1,23 @@
+# Query:  GEMINI_API_KEY
+# ContextLines: 1
+
+4 results - 3 files
+
+docker-compose.yml:
+  7      environment:
+  8:       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+  9        GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+
+backend\app\gemini.py:
+  22              "gemini_not_configured",
+  23:             "The AI assistant is not configured. Add GEMINI_API_KEY to backend/.env and restart the backend.",
+  24              503,
+
+  53          if resp.status_code in (400, 401, 403) and "key" in detail.lower():
+  54:             raise GeminiError("gemini_bad_key", "The Gemini API key was rejected. Check GEMINI_API_KEY in backend/.env.", 502)
+  55          if resp.status_code == 429:
+
+backend\app\main.py:
+  149      "Gemini is not set up, so this answer comes straight from the LURA scheme data. "
+  150:     "Add GEMINI_API_KEY to enable AI-written explanations."
+  151  )
